@@ -8,6 +8,7 @@ import { DelegateBoardPreview } from "@/components/gallery/DelegateBoardPreview"
 import { ModelMenuPreview } from "@/components/gallery/ModelMenuPreview";
 import { RunningNowPreview } from "@/components/gallery/RunningNowPreview";
 import ComposerPreview from "@/components/gallery/ComposerPreview";
+import ChatComposer from "@/components/ChatComposer";
 import { ActionsPreview, AgentMessagePreview, MarkdownPreview, PlanPreview, SearchPreview, ShadowScrollPreview, ShimmerTextPreview, StreamingPreview, SwarmPreview, ThinkingBlockPreview, ToolOutputPreview, WorkLogPreview } from "@/components/gallery/MessagePreviews";
 import { BottomTrayPreview, ContextPreview, DirectoryPreview, EffortPreview, ModelPreview, PermissionPreview, PromptInputPreview, QueueSteerPreview, RepoPreview, StatesPreview, TopTrayPreview } from "@/components/gallery/ComposerPartPreviews";
 
@@ -80,6 +81,27 @@ const COMPOSER = "Ported from the agent-builder prompt composer, popups rebuilt 
 const PI = "Ported from the agent-builder Pi chat components.";
 const CONVERSATION = "Ported from the agent-builder conversation module.";
 const MESSAGE = "Generalized from the agent-builder message renderer. No Pi types, plain props in and out.";
+
+export const chatComposer = {
+  name: "Chat Composer",
+  href: "/examples/chat-composer/",
+  category: "Chat · Composer",
+  description: "A tabbed chat panel with scripted agent replies that reveal in sequence after the user sends, and a prompt field.",
+  preview: ChatComposer,
+  interaction:
+    "Type a prompt and press Enter or the send button. Your message appears, then two replies reveal one after another. Tabs switch the context chip. The first reply is pre-filled so the card is never empty.",
+  parts: [
+    { name: "ChatComposer", file: "components/ChatComposer.tsx", description: "Header tabs and actions, the conversation region, and the composer. Owns the send phases and the reply timing." },
+    { name: "chat-composer tokens", file: "app/globals.css", description: "Scoped color and shadow tokens on .chat-composer, with the fade-up keyframes and reduced-motion handling." },
+  ],
+  props: [
+    { name: "messages", type: "ChatMessage[]", description: "Scripted replies revealed in order after the user sends. Each has label, sub, time and body." },
+    { name: "suggestions", type: "string[]", description: "Header tabs. The first one starts selected." },
+    { name: "labels", type: "Partial<ChatComposerLabels>", description: "initialPrompt fills the first bubble; placeholder fills the input." },
+    { name: "onSend", type: "(text: string) => void", description: "Called with the trimmed prompt when the user sends." },
+  ],
+  source: "Recreated from the Chat panel on beautifului.dev. Colors, shadows and timing are the reference values.",
+} satisfies Example;
 
 export const chatMessage = {
   name: "Message",
@@ -1128,7 +1150,7 @@ export const modelMenu = {
 } satisfies Example;
 
 export const examples: Example[] = [
-  promptComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
+  promptComposer, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions,
   agentMessage, markdownRenderer, smoothStreaming, shimmerText, shadowScroll, messageActions, thinkingBlock, toolOutput, plan, webSearch,
   subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
