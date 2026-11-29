@@ -9,7 +9,7 @@ import { ModelMenuPreview } from "@/components/gallery/ModelMenuPreview";
 import { RunningNowPreview } from "@/components/gallery/RunningNowPreview";
 import ComposerPreview from "@/components/gallery/ComposerPreview";
 import ChatComposer from "@/components/ChatComposer";
-import { ActionsPreview, AgentMessagePreview, MarkdownPreview, PlanPreview, SearchPreview, ShadowScrollPreview, ShimmerTextPreview, StreamingPreview, SwarmPreview, ThinkingBlockPreview, ToolOutputPreview, WorkLogPreview } from "@/components/gallery/MessagePreviews";
+import { ActionsPreview, AgentMessagePreview, MarkdownPreview, PlanPreview, SearchPreview, ShadowExpandPreview, ShadowScrollPreview, ShimmerTextPreview, StreamingPreview, SwarmPreview, ThinkingBlockPreview, ToolOutputPreview, WorkLogPreview } from "@/components/gallery/MessagePreviews";
 import { BottomTrayPreview, ContextPreview, DirectoryPreview, EffortPreview, ModelPreview, PermissionPreview, PromptInputPreview, QueueSteerPreview, RepoPreview, StatesPreview, TopTrayPreview } from "@/components/gallery/ComposerPartPreviews";
 
 export type ExampleProp = {
@@ -605,6 +605,22 @@ export const shadowScroll = {
   source: MESSAGE,
 } satisfies Example;
 
+export const shadowExpand = {
+  name: "Shadow Expand",
+  href: "/examples/shadow-expand/",
+  category: "Message · Layout",
+  description: "A collapsed text block that fades its lower edge and opens to the full height.",
+  preview: ShadowExpandPreview,
+  interaction: "Press the chevron to open the full prompt, then press it again to collapse. Short content does not show the control.",
+  parts: [{ name: "ShadowExpand", file: "_message/shadow-expand.tsx", description: "Overflow detection, the bottom mask and the toggle." }],
+  props: [
+    { name: "collapsedHeight", type: "number", description: "Visible height while collapsed in pixels. Defaults to 160." },
+    { name: "fade", type: "number", description: "Bottom fade size in pixels. Defaults to 64." },
+    { name: "contentClassName", type: "string", description: "Class of the inner content box." },
+  ],
+  source: MESSAGE,
+} satisfies Example;
+
 export const messageActions = {
   name: "Message Actions",
   href: "/examples/message-actions/",
@@ -1152,7 +1168,7 @@ export const modelMenu = {
 export const examples: Example[] = [
   promptComposer, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions,
-  agentMessage, markdownRenderer, smoothStreaming, shimmerText, shadowScroll, messageActions, thinkingBlock, toolOutput, plan, webSearch,
+  agentMessage, markdownRenderer, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
   subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
   runTimeline, traceWaterfall, langfuseTrace, langfuseSession, contextWindow,
 ];

@@ -35,6 +35,7 @@ export const displayFiles = {
   "smooth-streaming": ["_message/use-smooth-stream.ts"],
   "shimmer-text": ["_shared/ui/shimmer-text.tsx", "_shared/tokens.css"],
   "shadow-scroll": ["_message/shadow-scroll.tsx"],
+  "shadow-expand": ["_message/shadow-expand.tsx", "_message/message.css"],
   "message-actions": ["_message/message-actions.tsx"],
   "thinking": ["_message/thinking.tsx"],
   "tool-output": ["_message/tool-call.tsx"],

@@ -13,6 +13,12 @@
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--tf-fade-top), #000 calc(100% - var(--tf-fade-bottom)), transparent 100%);
 }
 
+.tf-expand-mask {
+  --tf-expand-fade: 64px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--tf-expand-fade)), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--tf-expand-fade)), transparent 100%);
+}
+
 @keyframes tf-orbit { to { rotate: 360deg; } }
 @keyframes tf-pulse { 0%, 100% { opacity: 0.35; scale: 0.9; } 50% { opacity: 1; scale: 1; } }
 .tf-orb-ring { animation: tf-orbit 1.4s linear infinite; }

@@ -44,6 +44,17 @@ export function ShadowScrollPreview() {
   );
 }
 
+export function ShadowExpandPreview() {
+  return (
+    <div className={`${CARD} relative h-32 overflow-hidden`}>
+      <div className="flex flex-col gap-2 [mask-image:linear-gradient(#000_55%,transparent)]">
+        {[88, 64, 92, 56, 78, 84].map((w, i) => <span key={i} className={BAR} style={{ width: `${w}%` }} />)}
+      </div>
+      <ChevronDown size={14} className="absolute bottom-2 left-1/2 -translate-x-1/2 text-muted-foreground" />
+    </div>
+  );
+}
+
 export function ActionsPreview() {
   return (
     <div className={`${CARD} flex flex-col gap-2`}>
