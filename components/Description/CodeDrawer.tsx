@@ -122,7 +122,7 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
     >
       <div
         onPointerDown={(event) => dragControls.start(event)}
-        className="shrink-0 cursor-grab touch-none px-2 pb-2 pt-3 active:cursor-grabbing"
+        className="shrink-0 cursor-grab touch-none px-4 pb-2 pt-3 active:cursor-grabbing"
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-foreground/25" />
         <h2 className="pt-8 text-sm font-medium @min-[400px]:pt-0">{item.name}</h2>
