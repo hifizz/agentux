@@ -128,7 +128,7 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
         <h2 className="pt-8 text-sm font-medium @min-[400px]:pt-0">{item.name}</h2>
       </div>
 
-      <div className="mx-2 mb-2 flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
         {open && <SourceFiles item={item} />}
       </div>
     </motion.div>
