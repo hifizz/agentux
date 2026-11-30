@@ -45,9 +45,10 @@ export type QueueStrip = {
   onEdit?: (id: string, text: string) => void;
   onRemove: (id: string) => void;
 };
+export type ChildStrip = { kind: "child"; parent: { id: string; title: string }; onOpenParent?: () => void; onDetach?: () => void };
 export type GoalStrip = { kind: "goal"; text: string; status: "active" | "paused" | "done"; onClear?: () => void };
 export type ChangesStrip = { kind: "changes"; files: readonly ChangedFile[]; onOpenFile?: (path: string) => void };
-export type Strip = UsageStrip | QueueStrip | GoalStrip | ChangesStrip;
+export type Strip = UsageStrip | QueueStrip | ChildStrip | GoalStrip | ChangesStrip;
 export type StripKind = Strip["kind"];
 
 

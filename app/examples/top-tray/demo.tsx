@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Stage from "@/components/examples/Stage";
 import { PromptInput, SendButton, TopTray, type QueuedMessage, type Strip, type StripKind } from "../prompt-composer/composer";
-import { CHANGED, QUEUED } from "../prompt-composer/fixtures";
+import { CHANGED, PARENT, QUEUED } from "../prompt-composer/fixtures";
 
-const KINDS: readonly StripKind[] = ["usage", "queue", "goal", "changes"];
-const LABEL: Record<StripKind, string> = { usage: "Usage", queue: "Queue", goal: "Goal", changes: "Changes" };
+const KINDS: readonly StripKind[] = ["usage", "queue", "child", "goal", "changes"];
+const LABEL: Record<StripKind, string> = { usage: "Usage", queue: "Queue", child: "Child", goal: "Goal", changes: "Changes" };
 
 export default function Demo() {
   const [kind, setKind] = useState<StripKind | null>("queue");
@@ -18,7 +18,9 @@ export default function Demo() {
       ? { kind, percent: 82 }
       : kind === "queue" && queue.length
         ? { kind, messages: queue, onRemove: (id) => setQueue((q) => q.filter((m) => m.id !== id)), onEdit: (id, text) => setQueue((q) => q.map((m) => (m.id === id ? { ...m, text } : m))), onSteer: (id) => setQueue((q) => q.map((m) => (m.id === id ? { ...m, mode: "steer" } : m))) }
-        : kind === "goal"
+        : kind === "child"
+          ? { kind, parent: PARENT, onOpenParent: () => {}, onDetach: () => setKind(null) }
+          : kind === "goal"
           ? { kind, text: "Split the composer into Base UI parts", status: "active", onClear: () => setKind(null) }
           : kind === "changes"
             ? { kind, files: CHANGED }

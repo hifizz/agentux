@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_MORPH } from "@/app/examples/_shared/ui/motion";
 import type { Strip } from "../../types";
 import { ChangesStripView } from "./changes-strip";
+import { ChildStripView } from "./child-strip";
 import { GoalStripView } from "./goal-strip";
 import { QueueStripView } from "./queue-strip";
 import { UsageStripView } from "./usage-strip";
@@ -39,6 +40,7 @@ export function TopTray({ strip, collapsed, onDismissUsage }: TopTrayProps) {
           <motion.div initial={false} animate={{ opacity: collapsed ? 0 : 1 }} transition={move}>
             {strip.kind === "usage" && <UsageStripView strip={strip} onDismiss={onDismissUsage} />}
             {strip.kind === "queue" && <QueueStripView strip={strip} />}
+            {strip.kind === "child" && <ChildStripView strip={strip} />}
             {strip.kind === "goal" && <GoalStripView strip={strip} />}
             {strip.kind === "changes" && <ChangesStripView strip={strip} />}
           </motion.div>

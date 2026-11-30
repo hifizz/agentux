@@ -395,12 +395,12 @@ export const topTray = {
   name: "Top Tray",
   href: "/examples/top-tray/",
   category: "Composer · Tray",
-  description: "Strips that sit above the input: usage, queued messages, the current goal and changed files.",
+  description: "Strips that sit above the input: usage, queued messages, the parent conversation of a child session, the current goal and changed files.",
   preview: TopTrayPreview,
-  interaction: "Pick a strip above. Only one shows at a time, by priority queue, goal, changes, usage. It slides in and out and respects reduced motion.",
+  interaction: "Pick a strip above. Only one shows at a time, by priority queue, child, goal, changes, usage. It slides in and out and respects reduced motion.",
   parts: [
     { name: "TopTray", file: "composer/parts/strips/top-tray.tsx", description: "Animated host for one strip." },
-    { name: "QueueStrip · GoalStrip · ChangesStrip · UsageStrip", file: "composer/parts/strips/", description: "One view per strip kind." },
+    { name: "QueueStrip · ChildStrip · GoalStrip · ChangesStrip · UsageStrip", file: "composer/parts/strips/", description: "One view per strip kind." },
   ],
   props: [
     { name: "strip", type: "Strip", description: "Strip to show, or undefined to fold away." },

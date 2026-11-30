@@ -30,6 +30,8 @@ export const QUEUED: readonly QueuedMessage[] = [
   { id: "q2", text: "Then run the lint", mode: "queue" },
 ];
 
+export const PARENT = { id: "s-parent", title: "规划项目主 Agent、Swarm Agent 与 Vercel Board 集成框架，支持多会话协作" };
+
 export const CHANGED: readonly ChangedFile[] = [
   { path: "app/examples/prompt-composer/demo.tsx", add: 42, del: 8 },
   { path: "lib/components.ts", add: 12, del: 2 },

@@ -20,7 +20,7 @@ export const PERMISSION_MODES: Record<PermissionMode, { label: string; hint: str
 };
 export const ALL_PERMISSION_MODES: readonly PermissionMode[] = PERMISSION_MODE_IDS;
 
-const STRIP_PRIORITY: readonly StripKind[] = ["queue", "goal", "changes", "usage"];
+const STRIP_PRIORITY: readonly StripKind[] = ["queue", "child", "goal", "changes", "usage"];
 
 export function activeStrip(strips: readonly Strip[]): Strip | undefined {
   for (const kind of STRIP_PRIORITY) {
