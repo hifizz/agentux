@@ -29,7 +29,7 @@ export const displayFiles = {
   "bottom-tray": composerFiles("parts/bottom-tray", "parts/directory-picker", "parts/repo-picker", "parts/host-picker"),
   "directory-picker": composerFiles("parts/directory-picker"),
   "repo-branch-picker": composerFiles("parts/repo-picker"),
-  "queue-steer": ["queue-steer/demo.tsx", ...composerFiles("parts/strips/queue-strip", "parts/busy-toggle")],
+  "queue-steer": ["queue-steer/demo.tsx", ...composerFiles("parts/strips/queue-strip", "parts/send-button")],
   "composer-states": ["composer-states/demo.tsx", "prompt-composer/ai-status.tsx"],
   "agent-message": ["agent-message/demo.tsx", "_message/message.tsx", "_message/thinking.tsx", "_message/plan.tsx", "_message/tool-call.tsx", "_message/message-actions.tsx"],
   "markdown": ["_message/markdown.tsx", "_message/message.css"],

@@ -79,6 +79,14 @@ export type TrayControl = { directory?: DirectoryControl; repo?: RepoControl; ho
 
 export type ContextSegment = { id: string; label: string; tokens: number };
 
-export type ContextControl = { window: number; segments: readonly ContextSegment[]; reserved?: number };
+export type ContextVariant = "breakdown" | "summary";
+
+export type ContextControl = {
+  window: number;
+  segments: readonly ContextSegment[];
+  reserved?: number;
+  variant?: ContextVariant;
+  cacheSeconds?: number;
+};
 
 export type { EffortLevel, ModelCard, ModelSelection };

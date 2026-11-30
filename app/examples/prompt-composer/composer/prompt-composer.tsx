@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import { findModel } from "@/app/examples/_shared/models";
 import { cx } from "@/app/examples/_shared/ui/cx";
 import { activeStrip } from "./tables";
-import type { Attachment, AttachControl, BusyMode, BusyPolicy, ContextControl, ModelControl, PermissionControl, Strip, Submission, TrayControl } from "./types";
+import type { Attachment, AttachControl, BusyPolicy, ContextControl, ModelControl, PermissionControl, Strip, Submission, TrayControl } from "./types";
 import { AttachButton } from "./parts/attach-button";
 import { AttachmentChips } from "./parts/attachment-chips";
-import { BusyToggle } from "./parts/busy-toggle";
 import { BottomTray } from "./parts/bottom-tray";
 import { ContextUsage } from "./parts/context-usage";
 import { DirectoryPicker } from "./parts/directory-picker";
@@ -29,7 +28,7 @@ export type PromptComposerProps = {
 
   busy?: boolean;
   busyPolicy?: BusyPolicy;
-  onStop?: () => void;
+  onStop?: () => void | Promise<void>;
 
   attach?: AttachControl;
   model?: ModelControl;
@@ -79,7 +78,7 @@ export function PromptComposer({
     onValueChange?.(next);
   };
   const [attachments, setAttachments] = useState<readonly Attachment[]>([]);
-  const [busyMode, setBusyMode] = useState<BusyMode>("queue");
+  const [stopping, setStopping] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string>();
   const [usageDismissed, setUsageDismissed] = useState(false);
@@ -87,11 +86,14 @@ export function PromptComposer({
 
   const hasContent = text.trim().length > 0 || attachments.length > 0;
   const canSend = hasContent && !sending && !disabled && !(busy && busyPolicy === "block");
-  const whenBusy: BusyMode | null = !busy || busyPolicy === "block" ? null : busyPolicy === "steerable" ? busyMode : "queue";
-  const sendLabel = whenBusy === "steer" ? "Steer" : whenBusy === "queue" ? "Queue message" : "Send";
+  const steerable = busy && busyPolicy === "steerable";
+  const canStop = busy && !!onStop && !disabled && (!hasContent || busyPolicy === "block");
+  const sendLabel = steerable ? "Steer" : busy && busyPolicy === "queue" ? "Add to queue" : "Send";
+  const disabledLabel = !hasContent ? "Message is empty" : disabled ? "Unavailable" : sending ? "Sending" : "Wait for the run to finish";
 
-  const send = async () => {
+  const send = async (queue = false) => {
     if (!canSend) return;
+    const whenBusy = !busy ? null : steerable && !queue ? "steer" : "queue";
     setSending(true);
     setError(undefined);
     try {
@@ -106,12 +108,33 @@ export function PromptComposer({
     }
   };
 
+  const stop = async () => {
+    if (!onStop || stopping) return;
+    setStopping(true);
+    setError(undefined);
+    try {
+      await onStop();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setStopping(false);
+    }
+  };
+
   const strip = activeStrip(strips);
   const stripCollapsed = strip?.kind === "usage" && usageDismissed;
   const card = model ? findModel(model.catalog, model.value.key) : undefined;
 
   return (
-    <div className={cx("@container relative z-30 flex flex-col", className)}>
+    <div
+      className={cx("@container relative z-30 flex flex-col", className)}
+      onKeyDown={(e) => {
+        if (e.key === "Backspace" && e.shiftKey && (e.metaKey || e.ctrlKey) && canStop) {
+          e.preventDefault();
+          void stop();
+        }
+      }}
+    >
       <TopTray strip={strip} collapsed={stripCollapsed} onDismissUsage={() => setUsageDismissed(true)} />
       {error && (
         <p role="alert" className="pb-2 text-ch-caption text-ch-diff-del-ink">
@@ -123,7 +146,7 @@ export function PromptComposer({
           value={text}
           onChange={setText}
           placeholder={placeholder}
-          onEnter={() => void send()}
+          onEnter={(e) => void send(e.metaKey || e.ctrlKey)}
           inputRef={(el) => {
             own.current = el;
             assignRef(textareaRef, el);
@@ -137,7 +160,6 @@ export function PromptComposer({
             <>
               {attach && <AttachButton {...attach} onAttach={(files) => setAttachments((a) => [...a, ...files])} />}
               {permission && <PermissionPicker {...permission} disabled={disabled} />}
-              {busy && busyPolicy === "steerable" && <BusyToggle mode={busyMode} onChange={setBusyMode} />}
             </>
           }
           end={
@@ -145,7 +167,15 @@ export function PromptComposer({
               {context && <ContextUsage {...context} disabled={disabled} />}
               {model && <ModelPicker {...model} disabled={disabled} />}
               {model && card && <EffortPicker model={card} value={model.value.effort} disabled={disabled} onChange={(effort) => model.onChange({ ...model.value, effort })} />}
-              <SendButton canSend={canSend} onSend={() => void send()} label={sendLabel} onStop={busy && !hasContent ? onStop : undefined} />
+              <SendButton
+                canSend={canSend}
+                onSend={() => void send()}
+                onQueue={steerable ? () => void send(true) : undefined}
+                label={sendLabel}
+                disabledLabel={disabledLabel}
+                onStop={canStop ? () => void stop() : undefined}
+                stopping={stopping}
+              />
             </>
           }
         />

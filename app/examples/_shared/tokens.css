@@ -23,6 +23,7 @@
   --ch-link: #171717;
   --ch-link-hover: #404040;
   --ch-focus: #a3a3a3;
+  --ch-input-focus: #348cff;
   --ch-done-halo: #8282821a;
   --ch-done-haze: #dedede66;
   --ch-done-core: #adadad;
@@ -106,6 +107,7 @@
   --ch-link: #fafafa;
   --ch-link-hover: #d4d4d4;
   --ch-focus: #737373;
+  --ch-input-focus: #348cff;
   --ch-done-haze: #38383880;
   --ch-done-core: #696969;
   --ch-done-wave-pale: #737373;
@@ -181,6 +183,7 @@
   --color-ch-link: var(--ch-link);
   --color-ch-link-hover: var(--ch-link-hover);
   --color-ch-focus: var(--ch-focus);
+  --color-ch-input-focus: var(--ch-input-focus);
   --color-ch-done-halo: var(--ch-done-halo);
   --color-ch-done-haze: var(--ch-done-haze);
   --color-ch-done-core: var(--ch-done-core);

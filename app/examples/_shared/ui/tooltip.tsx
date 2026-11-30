@@ -6,7 +6,7 @@ import { cx } from "./cx";
 
 type Anchor = { x: number; y: number; root: Element };
 
-export function Tooltip({ label, disabled, children }: { label: string; disabled?: boolean; children: React.ReactNode }) {
+export function Tooltip({ label, disabled, children }: { label: React.ReactNode; disabled?: boolean; children: React.ReactNode }) {
   const host = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const [anchor, setAnchor] = useState<Anchor | null>(null);

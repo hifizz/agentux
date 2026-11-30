@@ -9,7 +9,7 @@ import { PromptComposer, type BusyMode, type QueuedMessage, type Strip } from ".
 
 const PLAN = ["Read the queue strip", "Add an edit row", "Wire onEdit through the demos", "Run the lint"];
 const FOLLOW = ["Read the request", "Make the change", "Check the result"];
-const TICK = 1600;
+const TICK = 2600;
 
 type Entry = { id: number; kind: "prompt" | "step" | "steer" | "note"; text: string };
 type State = { log: readonly Entry[]; pending: readonly string[]; queue: readonly QueuedMessage[]; n: number };
@@ -129,16 +129,19 @@ export default function Demo() {
         )}
       </ul>
       <div className="flex items-center gap-3 px-1 text-ch-caption text-ch-ink-subtle">
-        <span className="flex items-center gap-1"><ListEnd aria-hidden className="size-3" /> Queue waits for the run to end</span>
-        <span className="flex items-center gap-1"><CornerDownRight aria-hidden className="size-3" /> Steer joins after the current step</span>
+        <span className="flex items-center gap-1"><ListEnd aria-hidden className="size-3" /> ⌘↵ queues until the run ends</span>
+        <span className="flex items-center gap-1"><CornerDownRight aria-hidden className="size-3" /> Enter steers after the current step</span>
         <span className="flex items-center gap-1"><Square aria-hidden className="size-3" /> Stop keeps the queue</span>
       </div>
       <PromptComposer
-        placeholder={busy ? "Queue or steer a follow-up" : "Ask the agent to build something"}
+        placeholder={busy ? "Guide the agent while it works, or press ⌘↵ to queue" : "Ask the agent to build something"}
         onSubmit={(s) => dispatch({ type: "submit", text: s.text, mode: s.whenBusy })}
         busy={busy}
         busyPolicy="steerable"
-        onStop={() => dispatch({ type: "stop" })}
+        onStop={async () => {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          dispatch({ type: "stop" });
+        }}
         model={{ catalog: DEMO_MODELS, value: model, onChange: setModel }}
         strips={strips}
       />

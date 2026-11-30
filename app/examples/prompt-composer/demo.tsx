@@ -18,12 +18,13 @@ import {
   type ModelSelection,
 } from "@/app/examples/_shared/models";
 
-const THINK_MS = 1400;
-const WORD_MS = 40;
+const STEP_MS = 2200;
+const WORD_MS = 110;
+const STEPS = ["thinking", "researching", "analyzing"] as const;
 
 const ANSWERS = [
   "Read the composer as a stack of parts. The card owns the textarea and the Enter rule, the pickers own their menus, and the root only keeps state and builds one submission.",
-  "Send something while I am still writing and it lands in the queue strip above the card. Flip Steer on and the next message jumps into the current run instead.",
+  "Send something while I am still writing and it joins the current run as a steer. Press Command Enter to park it in the queue strip above the card instead.",
   "Every control is one object. Pass model, permission, attach, strips or tray and it appears. Leave it out and the composer stays quiet.",
 ];
 
@@ -32,7 +33,7 @@ const CHANGED = [
   { path: "lib/components.ts", add: 12, del: 2 },
 ];
 
-type Phase = "thinking" | "writing" | "done" | "stopped";
+type Phase = (typeof STEPS)[number] | "writing" | "done" | "stopped";
 
 type Message = {
   id: number;
@@ -64,7 +65,7 @@ export default function Demo() {
   const turn = useRef(0);
   const scroller = useRef<HTMLDivElement>(null);
   const live = messages.at(-1);
-  const busy = live?.phase === "thinking" || live?.phase === "writing";
+  const busy = !!live && live.phase !== "done" && live.phase !== "stopped";
   const directory = useDirectory();
   const repo = useRepo();
   const host = useHost(busy ? "running" : "ready");
@@ -109,7 +110,8 @@ export default function Demo() {
       );
     const words = live.answer.split(" ").length;
     const tick = () => {
-      if (live.phase === "thinking") return update({ phase: "writing" });
+      const step = STEPS.indexOf(live.phase as (typeof STEPS)[number]);
+      if (step >= 0) return update({ phase: STEPS[step + 1] ?? "writing" });
       const shown = reduced ? words : live.shown + 1;
       if (shown < words) return update({ shown });
       update({ shown, phase: "done" });
@@ -118,7 +120,7 @@ export default function Demo() {
     };
     const timer = setTimeout(
       tick,
-      live.phase === "thinking" ? (reduced ? 200 : THINK_MS) : WORD_MS,
+      live.phase !== "writing" ? (reduced ? 200 : STEP_MS) : WORD_MS,
     );
     return () => clearTimeout(timer);
   });
@@ -145,7 +147,8 @@ export default function Demo() {
     start(submission.text, describe(submission));
   };
 
-  const stop = () => {
+  const stop = async () => {
+    await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 700));
     setMessages((list) =>
       list.map((m) => (m.id === live?.id ? { ...m, phase: "stopped" } : m)),
     );
@@ -234,7 +237,7 @@ export default function Demo() {
       <div className="w-full shrink-0">
         <PromptComposer
           placeholder={
-            busy ? "Queue a follow-up" : "Ask the agent to build something"
+            busy ? "Guide the agent while it works, or press ⌘↵ to queue" : "Ask the agent to build something"
           }
           onSubmit={submit}
           busy={busy}

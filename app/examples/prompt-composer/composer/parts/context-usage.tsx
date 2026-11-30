@@ -107,6 +107,37 @@ export function ContextBreakdown({ window, segments, reserved = 0 }: ContextBrea
   );
 }
 
+function formatClock(seconds: number) {
+  const s = Math.max(Math.floor(seconds), 0);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+export function ContextSummary({ window, segments, cacheSeconds }: ContextControl) {
+  const used = usedTokens(segments);
+  const percent = window > 0 ? Math.round((used / window) * 100) : 0;
+  return (
+    <div className="flex flex-col gap-2 p-3">
+      <p className="text-ch-body text-ch-ink">
+        {percent}% ({formatTokens(used)} / {formatTokens(window)}) context used
+      </p>
+      <ul className="flex flex-col gap-1">
+        {segments.map((s, i) => (
+          <li key={s.id} className="flex items-center gap-2 text-ch-caption">
+            <span aria-hidden className={cx("size-2 shrink-0 rounded-full", SWATCH[i % SWATCH.length])} />
+            <span className="min-w-0 flex-1 truncate text-ch-ink-muted">{s.label}</span>
+            <span className="text-ch-ink tabular-nums">{formatTokens(s.tokens)}</span>
+          </li>
+        ))}
+      </ul>
+      {cacheSeconds !== undefined && (
+        <p className="border-t border-ch-line-soft pt-2 text-ch-caption text-ch-ink-muted tabular-nums">
+          {cacheSeconds > 0 ? `Prompt cache expires in ${formatClock(cacheSeconds)}` : "Prompt cache expired"}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export type ContextUsageProps = ContextControl & { disabled?: boolean };
 
 export function ContextUsage({ disabled, ...context }: ContextUsageProps) {
@@ -122,8 +153,8 @@ export function ContextUsage({ disabled, ...context }: ContextUsageProps) {
       >
         <TokenCount used={used} window={context.window} showLabel={false} />
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[280px]">
-        <ContextBreakdown {...context} />
+      <PopoverContent align="end" className={context.variant === "summary" ? "w-[240px]" : "w-[280px]"}>
+        {context.variant === "summary" ? <ContextSummary {...context} /> : <ContextBreakdown {...context} />}
       </PopoverContent>
     </Popover>
   );
