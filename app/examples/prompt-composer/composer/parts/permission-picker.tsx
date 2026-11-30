@@ -33,12 +33,14 @@ export function PermissionPicker({ value, onChange, modes = ALL_PERMISSION_MODES
               const info = PERMISSION_MODES[m];
               const Icon = PERMISSION_ICONS[m];
               return (
-                <MenuRadioItem key={m} value={m} closeOnClick>
-                  <Icon aria-hidden className={cx("mt-0.5 size-3.5 shrink-0", info.risky && "text-ch-diff-del-ink")} />
+                <MenuRadioItem key={m} value={m} closeOnClick >
+                  <div className="flex items-center gap-2">
+        <Icon aria-hidden className={cx("mt-0.5 size-5 shrink-0", info.risky && "text-ch-diff-del-ink")} />
                   <span className="flex min-w-0 flex-col">
                     <span className={info.risky ? "text-ch-diff-del-ink" : "text-ch-ink"}>{info.label}</span>
                     <span className="text-ch-caption text-ch-ink-muted">{info.hint}</span>
                   </span>
+        </div>
                 </MenuRadioItem>
               );
             })}
