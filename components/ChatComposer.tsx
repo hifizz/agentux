@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./chat-composer.css";
 
 type Phase = "idle" | "sent" | "reply1" | "reply2" | "done";
 

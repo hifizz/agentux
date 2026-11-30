@@ -1,0 +1,47 @@
+.chat-composer {
+  --cc-surface: oklch(1 0 0);
+  --cc-hover: oklch(0.97 0.002 247.839);
+  --cc-field: oklch(0.961 0.001 286.375);
+  --cc-ink: oklch(0.247 0.006 258.361);
+  --cc-ink-2: oklch(0.506 0.01 264.477);
+  --cc-ink-3: oklch(0.695 0.009 264.505);
+  --cc-line: oklch(0.946 0.003 264.542);
+  --cc-line-strong: oklch(0.912 0.005 258.326);
+  --cc-shadow-card:
+    0 0 0 1px var(--cc-line), 0 18px 47px rgba(0, 0, 0, 0.03),
+    0 7.5px 19px rgba(0, 0, 0, 0.02), 0 4px 10.5px rgba(0, 0, 0, 0.02),
+    0 2.3px 5.8px rgba(0, 0, 0, 0.01), 0 1.2px 3.1px rgba(0, 0, 0, 0.01),
+    0 0.5px 1.3px rgba(0, 0, 0, 0.01);
+}
+
+.dark .chat-composer {
+  --cc-surface: oklch(0.26 0.006 271.191);
+  --cc-hover: oklch(0.289 0.006 271.22);
+  --cc-field: oklch(0.293 0.006 271.223);
+  --cc-ink: oklch(0.964 0.002 247.839);
+  --cc-ink-2: oklch(0.731 0.008 260.731);
+  --cc-ink-3: oklch(0.541 0.01 264.484);
+  --cc-line: oklch(0.308 0.006 258.354);
+  --cc-line-strong: oklch(0.356 0.007 264.474);
+  --cc-shadow-card:
+    0 0 0 1px oklch(1 0 0 / 0.11), 0 1px 2px oklch(0 0 0 / 0.2),
+    0 2px 6px oklch(0 0 0 / 0.2);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-composer * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
