@@ -714,16 +714,21 @@ export const plan = {
   name: "Plan",
   href: "/examples/plan/",
   category: "Message · Tools",
-  description: "The model’s ordered plan with a status for each step and a running completion count.",
+  description: "A plan card that waits for approval, then tracks each step with a status, its time and a progress bar.",
   preview: PlanPreview,
-  interaction: "Watch each step start and finish, or select a state to pause there. Replay starts the sequence again. Collapse the list to follow the completion count in the header.",
+  interaction: "Press Start to approve the plan. The active step shimmers and its time counts up. Collapse the card to keep only the current step and the progress bar. Select a state to pause there, and Replay starts again.",
   parts: [
-    { name: "Plan", file: "_message/plan.tsx", description: "Collapsible message card with a completed step count." },
-    { name: "PlanList", file: "_message/plan.tsx", description: "Ordered steps for embedding in a tool result." },
+    { name: "TeamPlan", file: "_live-session/team-plan.tsx", description: "Collapsible header with the agent count, step position and run state, a progress bar, and the step list with status icons." },
+    { name: "StepIcon", file: "_live-session/step-icon.tsx", description: "Pending, active and done marks for each step." },
   ],
   props: [
-    { name: "plan", type: "readonly PlanStep[]", description: "Each step has a step string and a status of pending, in_progress or completed.", required: true },
-    { name: "defaultOpen", type: "boolean", description: "Starts expanded by default." },
+    { name: "agentCount", type: "number", description: "Number of agents working on the plan, shown in the header.", required: true },
+    { name: "steps", type: "PlanStep[]", description: "Each step has an id, title, status (pending, active or done), optional seconds and the agents on it.", required: true },
+    { name: "elapsed", type: "number", description: "Run time in seconds shown in the state line.", required: true },
+    { name: "picked", type: "AgentId | null", description: "Fades steps that the picked agent does not work on.", required: true },
+    { name: "title", type: "string", description: "Header title. Defaults to Team plan." },
+    { name: "defaultOpen", type: "boolean", description: "Starts with the step list expanded. Defaults to true." },
+    { name: "onApprove", type: "() => void", description: "Shows a Start button while every step is pending." },
   ],
 } satisfies Example;
 
