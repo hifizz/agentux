@@ -8,6 +8,7 @@ import { DelegateBoardPreview } from "@/components/gallery/DelegateBoardPreview"
 import { ModelMenuPreview } from "@/components/gallery/ModelMenuPreview";
 import { RunningNowPreview } from "@/components/gallery/RunningNowPreview";
 import ComposerPreview from "@/components/gallery/ComposerPreview";
+import ComposerLinePreview from "@/components/gallery/ComposerLinePreview";
 import ChatComposer from "@/components/ChatComposer";
 import { ActionsPreview, AgentMessagePreview, MarkdownPreview, PlanPreview, SearchPreview, ShadowExpandPreview, ShadowScrollPreview, ShimmerTextPreview, StreamingPreview, SwarmPreview, ThinkingBlockPreview, ToolOutputPreview, WorkLogPreview } from "@/components/gallery/MessagePreviews";
 import { BottomTrayPreview, ContextPreview, DirectoryPreview, EffortPreview, ModelPreview, PermissionPreview, PromptInputPreview, QueueSteerPreview, RepoPreview, StatesPreview, TopTrayPreview } from "@/components/gallery/ComposerPartPreviews";
@@ -75,6 +76,33 @@ export const promptComposer = {
     { name: "density", type: '"regular" | "compact"', description: "Compact fits side panels." },
   ],
   source: "Ported from the agent-builder prompt composer.",
+} satisfies Example;
+
+export const promptComposerLine = {
+  name: "Prompt Composer Line",
+  href: "/examples/prompt-composer-line/",
+  category: "Composer · Chat",
+  description: "A single-line composer with a plus menu, dictation with a live timer, and a voice mode bar.",
+  preview: ComposerLinePreview,
+  interaction:
+    "Type and press Enter to send. The plus button opens Attach files and Teach a task. The mic starts dictation, or hold Cmd + D: the input shows Listening with a timer and transcribed text lands in the field. Stop keeps the text, the arrow sends it. The waveform button opens the voice bar, where chat returns to text and the red button ends the call.",
+  parts: [
+    { name: "PromptComposerLine", file: "_prompt-composer-line/prompt-composer-line.tsx", description: "The pill bar. Owns the text, the menu, the dictation shortcut and the switch to voice mode." },
+    { name: "PlusMenu", file: "_prompt-composer-line/plus-menu.tsx", description: "Attach files and Teach a task. Arrow keys move, Escape returns focus to the plus button." },
+    { name: "VoiceBar", file: "_prompt-composer-line/voice-bar.tsx", description: "Voice mode: orange blob, level trail, settings, back to text, mute and end." },
+    { name: "useDictation", file: "_prompt-composer-line/use-dictation.ts", description: "Listening state, the elapsed timer and the start and stop of a transcript source." },
+    { name: "prompt-composer-line.css", file: "_prompt-composer-line/prompt-composer-line.css", description: "Every color and size as tokens on .pl, with a dark theme and reduced-motion handling." },
+  ],
+  props: [
+    { name: "placeholder", type: "string", description: "Hint in the empty input. Defaults to Message." },
+    { name: "onSend", type: "(text: string) => void", description: "Called with the trimmed text. The input clears afterwards." },
+    { name: "onAttach", type: "(files: File[]) => void", description: "Called with the files picked from Attach files." },
+    { name: "onTeach", type: "() => void", description: "Called when Teach a task is chosen." },
+    { name: "onVoiceChange", type: "(active: boolean) => void", description: "Called when voice mode opens or closes." },
+    { name: "transcribe", type: "(emit: (text: string) => void) => () => void", description: "Starts a transcript source and returns its stop function. Each emitted chunk is appended to the input while listening." },
+    { name: "className", type: "string", description: "Extra class on the root." },
+  ],
+  source: "Recreated from reference screenshots. Colors and sizes are sampled from them.",
 } satisfies Example;
 
 const COMPOSER = "Ported from the agent-builder prompt composer, popups rebuilt on Base UI.";
@@ -1166,7 +1194,7 @@ export const modelMenu = {
 } satisfies Example;
 
 export const examples: Example[] = [
-  promptComposer, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
+  promptComposer, promptComposerLine, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions,
   agentMessage, markdownRenderer, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
   subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
