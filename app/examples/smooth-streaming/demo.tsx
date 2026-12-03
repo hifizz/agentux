@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import Stage from "@/components/examples/Stage";
-import { useBurstStream } from "../_message/fixtures";
-import { Markdown } from "../_message/markdown";
+import { memo, useState } from "react";
+import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from "@/components/ui/base/menu";
+import { ShadowScroll } from "../_message/shadow-scroll";
 import { useSmoothStream } from "../_message/use-smooth-stream";
+import { articles } from "../document-markdown/articles";
+import { DocumentMarkdown } from "../document-markdown/document-markdown";
+import { useDeltaStream } from "./use-delta-stream";
 
-const TEXT = `Tokens rarely arrive at an even pace. The network hands over a burst of forty characters, then nothing for half a second, then three more.
+const shortSample = {
+  id: "short",
+  title: "短示例",
+  body: `Tokens rarely arrive at an even pace. The network hands over a burst of forty characters, then nothing for half a second, then three more.
 
 **Smoothing** keeps a small buffer and drains it on every animation frame:
 
@@ -14,39 +20,68 @@ const TEXT = `Tokens rarely arrive at an even pace. The network hands over a bur
 2. When a burst lands it speeds up so the backlog clears in about half a second.
 3. When the stream ends it keeps going until the text has caught up.
 
-The words on the right never stall and never jump, while the left column shows the raw chunks as they arrive.`;
+Both columns receive the same text. Watch how their character counts converge after the last chunk.`,
+};
 
-function Column({ label, children }: { label: string; children: React.ReactNode }) {
+const Column = memo(function Column({ label, text, total }: { label: string; text: string; total: number }) {
   return (
-    <section className="flex min-w-0 flex-col gap-3">
-      <h3 className="text-ch-caption text-ch-ink-subtle">{label}</h3>
-      <div className="min-h-64">{children}</div>
+    <section className="flex min-h-0 min-w-0 flex-col gap-2">
+      <h3 className="flex items-baseline justify-between gap-2 border-b border-ch-line pb-2 text-ch-caption text-ch-ink-subtle">
+        {label}<span className="tabular-nums">{text.length} / {total}</span>
+      </h3>
+      <ShadowScroll follow fade={12} className="flex-1" contentClassName="py-3 pe-2" jumpLabel="回到最新输出">
+        <DocumentMarkdown streaming={text.length < total}>{text}</DocumentMarkdown>
+      </ShadowScroll>
     </section>
   );
-}
+});
 
-function Compare() {
-  const raw = useBurstStream(TEXT);
-  const smooth = useSmoothStream(raw.text);
+function Compare({ source, fast }: { source: string; fast: boolean }) {
+  const raw = useDeltaStream(source, fast);
+  const smooth = useSmoothStream(raw);
   return (
-    <div className="grid gap-8 md:grid-cols-2">
-      <Column label={`Raw chunks · ${raw.text.length} chars`}>
-        <Markdown streaming={!raw.done}>{raw.text}</Markdown>
-      </Column>
-      <Column label={`Smoothed · ${smooth.text.length} chars`}>
-        <Markdown streaming={!raw.done || !smooth.caughtUp}>{smooth.text}</Markdown>
-      </Column>
+    <div className="grid min-h-0 flex-1 grid-rows-2 gap-5 md:grid-cols-2 md:grid-rows-1 md:gap-8">
+      <Column label="原始 Delta" text={raw} total={source.length} />
+      <Column label="平滑输出" text={smooth.text} total={source.length} />
     </div>
   );
 }
 
-export default function Demo() {
+export default function Demo({ documents = articles }: { documents?: typeof articles }) {
+  const [id, setId] = useState(documents[0].id);
+  const [fast, setFast] = useState(false);
   const [run, setRun] = useState(0);
+  const samples = [...documents, shortSample];
+  const selected = samples.find((sample) => sample.id === id) ?? samples[0];
   return (
-    <Stage status="Same bursty stream, rendered raw and smoothed" onReplay={() => setRun((r) => r + 1)}>
-      <div className="mx-auto w-full max-w-4xl px-6 py-8">
-        <Compare key={run} />
+    <div className="tf-chat flex h-full min-w-0 flex-col gap-3 px-3 pt-14 pb-3 text-ch-ink sm:px-5" lang="zh-CN">
+      <Compare key={`${selected.id}:${run}`} source={selected.body} fast={fast} />
+      <div className="flex shrink-0 items-center justify-end gap-3">
+        <span className="truncate text-ch-caption text-ch-ink-subtle">{selected.title} · {fast ? "快速输出" : "随机 Delta"}</span>
+        <Menu>
+          <MenuTrigger className="ch-focus inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-ch-line bg-ch-surface px-4 text-sm shadow-sm">
+            <SlidersHorizontal size={16} aria-hidden />输出控制
+          </MenuTrigger>
+          <MenuContent side="top" align="end" aria-label="输出控制" lang="zh-CN">
+            <MenuGroup>
+              <MenuLabel>演示文档</MenuLabel>
+              <MenuRadioGroup value={id} onValueChange={setId}>
+                {samples.map(({ id, title }) => <MenuRadioItem key={id} value={id} closeOnClick>{title}</MenuRadioItem>)}
+              </MenuRadioGroup>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>传输节奏</MenuLabel>
+              <MenuRadioGroup value={fast ? "fast" : "random"} onValueChange={(mode) => setFast(mode === "fast")}>
+                <MenuRadioItem value="random" closeOnClick>随机 Delta</MenuRadioItem>
+                <MenuRadioItem value="fast" closeOnClick>快速输出（固定 Delta）</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuItem onClick={() => setRun((r) => r + 1)}><RotateCcw size={14} aria-hidden />从头重播</MenuItem>
+          </MenuContent>
+        </Menu>
       </div>
-    </Stage>
+    </div>
   );
 }

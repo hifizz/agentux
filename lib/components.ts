@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ActivityPreview, ApprovalsPreview, AskPreview, MessagePreview, ReasoningPreview, SuggestionsPreview, ThinkingPreview, ToolStepsPreview } from "@/components/gallery/ChatPreviews";
+import { DocumentMarkdownPreview } from "@/components/gallery/DocumentMarkdownPreview";
 import { ContextWindowPreview } from "@/components/gallery/ContextWindowPreview";
 import { AgentCheckpointsPreview } from "@/components/gallery/AgentCheckpointsPreview";
 import { AgentTrailPreview } from "@/components/gallery/AgentTrailPreview";
@@ -569,6 +570,23 @@ export const agentMessage = {
   source: MESSAGE,
 } satisfies Example;
 
+export const documentMarkdown = {
+  name: "Document Markdown",
+  href: "/examples/document-markdown/",
+  category: "Message · Rendering",
+  description: "Long-form Markdown with serif headings, section links, notes and tables.",
+  preview: DocumentMarkdownPreview,
+  parts: [
+    { name: "DocumentMarkdown", file: "document-markdown/document-markdown.tsx", description: "Renders a Markdown document with section permalinks and copyable code." },
+    { name: "Paper styles", file: "document-markdown/document-markdown.css", description: "Type scale, spacing and surface colors for both themes." },
+  ],
+  props: [
+    { name: "children", type: "string", description: "Markdown source.", required: true },
+    { name: "eyebrow", type: "string", description: "Section label above the title." },
+    { name: "id", type: "string", description: "Stable document ID for section links." },
+  ],
+} satisfies Example;
+
 export const markdownRenderer = {
   name: "Markdown",
   href: "/examples/markdown/",
@@ -595,7 +613,7 @@ export const smoothStreaming = {
   category: "Message · Rendering",
   description: "A hook that turns bursty token chunks into a steady reveal, side by side with the raw stream.",
   preview: StreamingPreview,
-  interaction: "Both columns read the same bursty stream. The right one drains a buffer on every frame and speeds up when a burst lands. Replay to run it again.",
+  interaction: "Both columns share one stream. Use the output controls to choose a document, switch between random bursts and fast fixed chunks, or replay from the beginning.",
   parts: [{ name: "useSmoothStream", file: "_message/use-smooth-stream.ts", description: "Returns the visible slice and whether it has caught up." }],
   props: [
     { name: "target", type: "string", description: "Everything received so far.", required: true },
@@ -1257,7 +1275,7 @@ export const integrationBeam = {
 export const examples: Example[] = [
   promptComposer, promptComposerLine, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions, thinkingState,
-  agentMessage, markdownRenderer, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
+  agentMessage, markdownRenderer, documentMarkdown, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
   subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
   runTimeline, traceWaterfall, langfuseTrace, langfuseSession, contextWindow,
   integrationBeam,

@@ -42,5 +42,6 @@ yarn-error.log*
 next-env.d.ts
 
 /public/r/*.json
+/app/examples/document-markdown/originals/
 
 **/node_modules/**/*
