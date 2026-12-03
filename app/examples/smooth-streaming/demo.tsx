@@ -7,6 +7,7 @@ import { ShadowScroll } from "../_message/shadow-scroll";
 import { useSmoothStream } from "../_message/use-smooth-stream";
 import { articles } from "../document-markdown/articles";
 import { DocumentMarkdown } from "../document-markdown/document-markdown";
+import { FpsMeter } from "./fps-meter";
 import { useDeltaStream } from "./use-delta-stream";
 
 const shortSample = {
@@ -23,26 +24,26 @@ const shortSample = {
 Both columns receive the same text. Watch how their character counts converge after the last chunk.`,
 };
 
-const Column = memo(function Column({ label, text, total }: { label: string; text: string; total: number }) {
+const Column = memo(function Column({ label, text, total, follow }: { label: string; text: string; total: number; follow: boolean }) {
   return (
     <section className="flex min-h-0 min-w-0 flex-col gap-2">
       <h3 className="flex items-baseline justify-between gap-2 border-b border-ch-line pb-2 text-ch-caption text-ch-ink-subtle">
         {label}<span className="tabular-nums">{text.length} / {total}</span>
       </h3>
-      <ShadowScroll follow fade={12} className="flex-1" contentClassName="py-3 pe-2" jumpLabel="回到最新输出">
+      <ShadowScroll follow={follow} fade={12} className="flex-1" contentClassName="py-3 pe-2" jumpLabel="回到最新输出">
         <DocumentMarkdown streaming={text.length < total}>{text}</DocumentMarkdown>
       </ShadowScroll>
     </section>
   );
 });
 
-function Compare({ source, fast }: { source: string; fast: boolean }) {
+function Compare({ source, fast, follow }: { source: string; fast: boolean; follow: boolean }) {
   const raw = useDeltaStream(source, fast);
   const smooth = useSmoothStream(raw);
   return (
     <div className="grid min-h-0 flex-1 grid-rows-2 gap-5 md:grid-cols-2 md:grid-rows-1 md:gap-8">
-      <Column label="原始 Delta" text={raw} total={source.length} />
-      <Column label="平滑输出" text={smooth.text} total={source.length} />
+      <Column label="原始 Delta" text={raw} total={source.length} follow={follow} />
+      <Column label="平滑输出" text={smooth.text} total={source.length} follow={follow} />
     </div>
   );
 }
@@ -50,12 +51,14 @@ function Compare({ source, fast }: { source: string; fast: boolean }) {
 export default function Demo({ documents = articles }: { documents?: typeof articles }) {
   const [id, setId] = useState(documents[0].id);
   const [fast, setFast] = useState(false);
+  const [follow, setFollow] = useState(true);
   const [run, setRun] = useState(0);
   const samples = [...documents, shortSample];
   const selected = samples.find((sample) => sample.id === id) ?? samples[0];
   return (
     <div className="tf-chat flex h-full min-w-0 flex-col gap-3 px-3 pt-14 pb-3 text-ch-ink sm:px-5" lang="zh-CN">
-      <Compare key={`${selected.id}:${run}`} source={selected.body} fast={fast} />
+      <FpsMeter key={`fps:${selected.id}:${run}:${fast}`} />
+      <Compare key={`${selected.id}:${run}`} source={selected.body} fast={fast} follow={follow} />
       <div className="flex shrink-0 items-center justify-end gap-3">
         <span className="truncate text-ch-caption text-ch-ink-subtle">{selected.title} · {fast ? "快速输出" : "随机 Delta"}</span>
         <Menu>
@@ -75,6 +78,14 @@ export default function Demo({ documents = articles }: { documents?: typeof arti
               <MenuRadioGroup value={fast ? "fast" : "random"} onValueChange={(mode) => setFast(mode === "fast")}>
                 <MenuRadioItem value="random" closeOnClick>随机 Delta</MenuRadioItem>
                 <MenuRadioItem value="fast" closeOnClick>快速输出（固定 Delta）</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>阅读位置</MenuLabel>
+              <MenuRadioGroup value={follow ? "follow" : "hold"} onValueChange={(mode) => setFollow(mode === "follow")}>
+                <MenuRadioItem value="follow" closeOnClick>跟随最新输出</MenuRadioItem>
+                <MenuRadioItem value="hold" closeOnClick>保持阅读位置</MenuRadioItem>
               </MenuRadioGroup>
             </MenuGroup>
             <MenuSeparator />

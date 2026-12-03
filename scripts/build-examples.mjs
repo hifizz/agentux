@@ -69,6 +69,9 @@ function collect(slug) {
     entry.content = content;
   }
   visit(`${examples}/${slug}/demo.tsx`);
+  for (const name of readdirSync(`${examples}/${slug}`)) {
+    if (name.endsWith(".LICENSE.txt")) visit(`${examples}/${slug}/${name}`);
+  }
   visit(tokens);
   const shown = (displayFiles[slug] ?? [`${slug}/demo.tsx`]).map((path) => `${examples}/${path}`);
   for (const path of shown) {

@@ -48,6 +48,7 @@ export function ShadowScroll({ children, follow = false, fade = 32, jumpLabel = 
     const el = scroller.current;
     const inner = content.current;
     if (!el || !inner) return;
+    pinned.current = follow;
     const observer = new ResizeObserver(() => {
       if (follow && pinned.current) el.scrollTop = el.scrollHeight;
       lastTop.current = el.scrollTop;

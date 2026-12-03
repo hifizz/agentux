@@ -81,7 +81,6 @@
   position: relative;
   max-width: var(--dm-measure);
   margin-inline: auto;
-  background: var(--dm-page);
   color: var(--dm-body);
   font: var(--dm-weight-body) var(--dm-size-body)/var(--dm-leading-body) var(--dm-font-body);
   letter-spacing: normal;
