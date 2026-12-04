@@ -881,6 +881,14 @@ export const memoryGraph = {
   interaction: "Follow the light as the assistant uses a tool or learns a fact. Open a card to change access or forget a memory. Select the assistant to add files or connect a tool.",
 } satisfies Example;
 
+export const fallbackChain = {
+  name: "Fallback Chain",
+  href: "/examples/fallback-chain/",
+  category: "Agents · Routing",
+  description: "Follow a support request across four models with a five-second timeout for each attempt.",
+  interaction: "Hover or focus a model to inspect its region, price and outcome. Inspect the request and response for the ticket and delivered summary.",
+} satisfies Example;
+
 export const agentMonitor = {
   name: "Agent Monitor",
   href: "/examples/agent-monitor/",
@@ -1276,7 +1284,7 @@ export const examples: Example[] = [
   promptComposer, promptComposerLine, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions, thinkingState,
   agentMessage, markdownRenderer, documentMarkdown, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
-  subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
+  subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, fallbackChain, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
   runTimeline, traceWaterfall, langfuseTrace, langfuseSession, contextWindow,
   integrationBeam,
 ];
