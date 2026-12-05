@@ -8,6 +8,7 @@ import { CommandMenuPreview } from "@/components/gallery/CommandMenuPreview";
 import { DelegateBoardPreview } from "@/components/gallery/DelegateBoardPreview";
 import { IntegrationBeamPreview } from "@/components/gallery/IntegrationBeamPreview";
 import { ModelMenuPreview } from "@/components/gallery/ModelMenuPreview";
+import { PromptHistoryPreview } from "@/components/gallery/PromptHistoryPreview";
 import { RunningNowPreview } from "@/components/gallery/RunningNowPreview";
 import { ThinkingStatePreview } from "@/components/gallery/ThinkingStatePreview";
 import ComposerPreview from "@/components/gallery/ComposerPreview";
@@ -524,6 +525,15 @@ export const queueSteer = {
     { name: "onRemove", type: "(id) => void", description: "Drop an item from the queue.", required: true },
   ],
   source: COMPOSER,
+} satisfies Example;
+
+export const promptHistory = {
+  name: "Prompt History",
+  href: "/examples/prompt-history/",
+  preview: PromptHistoryPreview,
+  category: "Agents · History",
+  description: "A prompt timeline with editable branches, file tags and per-turn costs.",
+  interaction: "Edit a prompt to start a new version. Open a faded prompt to switch back. Use the arrow keys to move, Enter to edit or send, and Escape to cancel.",
 } satisfies Example;
 
 export const composerStates = {
@@ -1281,7 +1291,7 @@ export const integrationBeam = {
 } satisfies Example;
 
 export const examples: Example[] = [
-  promptComposer, promptComposerLine, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
+  promptComposer, promptComposerLine, promptHistory, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions, thinkingState,
   agentMessage, markdownRenderer, documentMarkdown, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
   subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, fallbackChain, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,

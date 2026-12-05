@@ -1,6 +1,7 @@
 const composerFiles = (...parts) => parts.map((part) => `prompt-composer/composer/${part}.tsx`);
 
 export const displayFiles = {
+  "prompt-history": ["prompt-history/prompt-history.tsx", "prompt-history/history.ts", "prompt-history/file-tag.tsx", "prompt-history/history.css", "prompt-history/demo.tsx"],
   "fallback-chain": ["fallback-chain/demo.tsx", "fallback-chain/run.ts", "fallback-chain/wires.tsx", "fallback-chain/details.tsx", "fallback-chain/marks.tsx", "fallback-chain/chain.css"],
   "review-center": ["review-center/demo.tsx", "review-center/proposal.tsx", "review-center/queue.ts", "review-center/items.ts", "review-center/review.css"],
   "agent-handoff": ["agent-handoff/demo.tsx", "agent-handoff/agent.tsx", "agent-handoff/packet.tsx", "agent-handoff/connections.tsx", "agent-handoff/relay.ts", "agent-handoff/tasks.ts", "agent-handoff/handoff.css"],
