@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { exampleGroups, type Example } from "@/lib/components";
+import { activeExample, exampleGroups, type Example } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import { SCROLL_FADE, SCROLL_SELECTOR } from "./SidebarScroll";
 
@@ -198,7 +198,7 @@ const SidebarNav = ({
           key={group.label}
           label={group.label}
           items={group.items}
-          activeHref={`${pathname.replace(/\/$/, "")}/`}
+          activeHref={activeExample(pathname)?.href ?? ""}
           onNavigate={onNavigate}
         />
       ))}

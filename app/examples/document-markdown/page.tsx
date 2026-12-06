@@ -5,6 +5,15 @@ import ExamplePage from "@/components/examples/ExamplePage";
 import { documentMarkdown } from "@/lib/components";
 import Demo from "./demo";
 
+const sourceHanSans = localFont({
+  src: "./fonts/SourceHanSans/SourceHanSansCN-VF.woff2",
+  weight: "100 900",
+  variable: "--dm-source-han",
+  declarations: [{ prop: "unicode-range", value: "U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF01-FF60, U+20000-323AF" }],
+  adjustFontFallback: false,
+  preload: false,
+});
+
 const openSISerif = localFont({
   src: [
     { path: "./fonts/Serif/OpenSI Serif - Regular.ttf", weight: "400", style: "normal" },
@@ -31,5 +40,5 @@ const openSIMono = localFont({
 export const metadata: Metadata = { title: documentMarkdown.name, description: documentMarkdown.description };
 
 export default function DocumentMarkdownPage() {
-  return <ExamplePage item={documentMarkdown}><Demo documents={loadDocuments()} fontClassName={`${openSISerif.variable} ${openSIMono.variable}`} /></ExamplePage>;
+  return <ExamplePage item={documentMarkdown}><Demo documents={loadDocuments(true)} fontClassName={`${openSISerif.variable} ${openSIMono.variable} ${sourceHanSans.variable}`} /></ExamplePage>;
 }

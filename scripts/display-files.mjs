@@ -1,9 +1,16 @@
 const composerFiles = (...parts) => parts.map((part) => `prompt-composer/composer/${part}.tsx`);
 
 export const displayFiles = {
+  "file-library": ["file-library/demo.tsx", "file-library/overview.tsx", "file-library/sidebar.tsx", "file-library/cards.tsx", "file-library/library.ts", "file-library/library.css"],
   "prompt-history": ["prompt-history/prompt-history.tsx", "prompt-history/history.ts", "prompt-history/file-tag.tsx", "prompt-history/history.css", "prompt-history/demo.tsx"],
+  "fan-out-grid": ["fan-out-grid/demo.tsx", "fan-out-grid/task-grid.tsx", "fan-out-grid/task-detail.tsx", "fan-out-grid/batch.ts", "fan-out-grid/schedule.ts", "fan-out-grid/grid.css"],
   "fallback-chain": ["fallback-chain/demo.tsx", "fallback-chain/run.ts", "fallback-chain/wires.tsx", "fallback-chain/details.tsx", "fallback-chain/marks.tsx", "fallback-chain/chain.css"],
+  "pixel-journal": ["pixel-journal/demo.tsx", "pixel-journal/toolbar.tsx", "pixel-journal/navigation.tsx", "pixel-journal/glyphs.tsx", "pixel-journal/bitmaps.ts", "pixel-journal/articles.ts", "pixel-journal/journal.css", "pixel-journal/blog/the-work-after-you-open-a-pr/page.tsx", "pixel-journal/reader/reader.tsx", "pixel-journal/reader/controls.tsx", "pixel-journal/reader/guide.ts", "pixel-journal/reader/reader.css"],
+  "session-desk": ["session-desk/demo.tsx", "session-desk/sessions.ts", "session-desk/sidebar.tsx", "session-desk/transcript.tsx", "session-desk/composer.tsx", "session-desk/menu.tsx", "session-desk/marks.tsx", "session-desk/working.tsx", "session-desk/desk.css"],
+  "daily-briefing": ["daily-briefing/story.ts", "daily-briefing/phone.tsx", "daily-briefing/cards.tsx", "daily-briefing/storyboard.css", "daily-briefing/demo.tsx"],
+  "resource-atlas": ["resource-atlas/demo.tsx", "resource-atlas/cards.tsx", "resource-atlas/search.tsx", "resource-atlas/resources.ts", "resource-atlas/illustrations.tsx", "resource-atlas/atlas.css"],
   "review-center": ["review-center/demo.tsx", "review-center/proposal.tsx", "review-center/queue.ts", "review-center/items.ts", "review-center/review.css"],
+  "handoff-relay": ["handoff-relay/demo.tsx", "handoff-relay/lane.tsx", "handoff-relay/marks.tsx", "handoff-relay/run.ts", "handoff-relay/relay.css"],
   "agent-handoff": ["agent-handoff/demo.tsx", "agent-handoff/agent.tsx", "agent-handoff/packet.tsx", "agent-handoff/connections.tsx", "agent-handoff/relay.ts", "agent-handoff/tasks.ts", "agent-handoff/handoff.css"],
   "flow-builder": ["flow-builder/demo.tsx", "flow-builder/steps.tsx", "flow-builder/workflow.ts", "flow-builder/use-test-run.ts", "flow-builder/flow.css"],
   "agent-monitor": ["agent-monitor/monitor.tsx", "agent-monitor/history.tsx", "agent-monitor/folded.tsx", "agent-monitor/runs.ts", "agent-monitor/marks.tsx", "agent-monitor/swap.tsx", "agent-monitor/monitor.css", "agent-monitor/demo.tsx"],
@@ -35,6 +42,7 @@ export const displayFiles = {
   "composer-states": ["composer-states/demo.tsx", "prompt-composer/ai-status.tsx"],
   "agent-message": ["agent-message/demo.tsx", "_message/message.tsx", "_message/thinking.tsx", "_message/plan.tsx", "_message/tool-call.tsx", "_message/message-actions.tsx"],
   "document-markdown": ["document-markdown/document-markdown.tsx", "document-markdown/document-markdown.css", "document-markdown/demo.tsx", "document-markdown/articles.ts"],
+  "article-list": ["article-list/demo.tsx", "article-list/article-list.tsx", "article-list/topics.ts", "article-list/article-list.css"],
   "markdown": ["_message/markdown.tsx", "_message/message.css"],
   "smooth-streaming": ["_message/use-smooth-stream.ts", "smooth-streaming/use-delta-stream.ts", "smooth-streaming/demo.tsx"],
   "shimmer-text": ["_shared/ui/shimmer-text.tsx", "_shared/tokens.css"],

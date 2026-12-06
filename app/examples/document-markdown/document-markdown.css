@@ -90,7 +90,9 @@
 
 .dm-eyebrow { margin-bottom: var(--dm-gap-lead); font-size: var(--dm-size-note); line-height: var(--dm-leading-note); }
 .dm-paper .dm-prose { font: inherit; }
+.dm-stage[data-typeface="han"] .dm-prose { font-family: var(--dm-source-han), var(--dm-font-body); }
 .dm-paper .dm-prose :is(p, ol, ul, blockquote, .dm-table, aside, [data-markdown="code-block"]) { margin: var(--dm-gap-paragraph) 0 0; }
+.dm-paper .dm-prose > [data-markdown="p"] + :is(ul, ol) { margin-block-start: var(--dm-gap-list-item); }
 .dm-paper .dm-prose :is(h1, h2, h3, h4, h5, h6) {
   margin: var(--dm-gap-subsection) 0 0;
   font: var(--dm-weight-heading) var(--dm-size-subsection)/var(--dm-leading-heading) var(--dm-font-heading);

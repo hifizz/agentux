@@ -19,7 +19,15 @@ const components = {
   },
 };
 
-export function DocumentMarkdown({ children, id, eyebrow, streaming = false }: { children: string; id?: string; eyebrow?: string; streaming?: boolean }) {
+export function DocumentText({ children, streaming = false }: { children: string; streaming?: boolean }) {
+  return (
+    <Markdown className="dm-prose" mode={streaming ? "streaming" : "static"} isAnimating={streaming} components={components} plugins={plugins} controls={controls} lineNumbers={false} cjk>
+      {children}
+    </Markdown>
+  );
+}
+
+export function DocumentPaper({ children, id, streaming, className = "" }: { children: React.ReactNode; id?: string; streaming?: boolean; className?: string }) {
   const instance = useId();
   const prefix = id ?? instance;
   const article = useRef<HTMLElement>(null);
@@ -27,7 +35,7 @@ export function DocumentMarkdown({ children, id, eyebrow, streaming = false }: {
 
   useEffect(() => {
     if (streaming) return;
-    const links = Array.from(article.current?.querySelectorAll("h2, h3, h4") ?? [], (heading, index) => {
+    const links = Array.from(article.current?.querySelectorAll(".dm-prose :is(h2, h3, h4)") ?? [], (heading, index) => {
       heading.id = `${prefix}-section-${index + 1}`;
       const link = document.createElement("a");
       link.className = "dm-permalink";
@@ -47,18 +55,24 @@ export function DocumentMarkdown({ children, id, eyebrow, streaming = false }: {
   }, [copied]);
 
   return (
-    <article id={id} ref={article} className="dm-paper" onClick={(event) => {
+    <article id={id} ref={article} className={`dm-paper ${className}`} onClick={(event) => {
       const link = event.target instanceof Element && event.target.closest("a.dm-permalink");
       if (link instanceof HTMLAnchorElement && !event.metaKey && !event.ctrlKey && navigator.clipboard) {
         event.preventDefault();
         void navigator.clipboard.writeText(link.href).then(() => setCopied(link.hash)).catch(() => { location.hash = link.hash; });
       }
     }}>
-      {eyebrow && <div className="dm-eyebrow">{eyebrow}</div>}
-      <Markdown className="dm-prose" mode={streaming ? "streaming" : "static"} isAnimating={streaming} components={components} plugins={plugins} controls={controls} lineNumbers={false} cjk>
-        {children}
-      </Markdown>
+      {children}
       <span role="status" className="dm-status">{copied ? "Section link copied" : ""}</span>
     </article>
+  );
+}
+
+export function DocumentMarkdown({ children, id, eyebrow, streaming = false }: { children: string; id?: string; eyebrow?: string; streaming?: boolean }) {
+  return (
+    <DocumentPaper id={id} streaming={streaming}>
+      {eyebrow && <div className="dm-eyebrow">{eyebrow}</div>}
+      <DocumentText streaming={streaming}>{children}</DocumentText>
+    </DocumentPaper>
   );
 }

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { HandoffRelayPreview } from "@/components/gallery/HandoffRelayPreview";
 import { ActivityPreview, ApprovalsPreview, AskPreview, MessagePreview, ReasoningPreview, SuggestionsPreview, ThinkingPreview, ToolStepsPreview } from "@/components/gallery/ChatPreviews";
 import { DocumentMarkdownPreview } from "@/components/gallery/DocumentMarkdownPreview";
+import { ArticleListPreview } from "@/components/gallery/ArticleListPreview";
 import { ContextWindowPreview } from "@/components/gallery/ContextWindowPreview";
 import { AgentCheckpointsPreview } from "@/components/gallery/AgentCheckpointsPreview";
 import { AgentTrailPreview } from "@/components/gallery/AgentTrailPreview";
@@ -8,6 +10,7 @@ import { CommandMenuPreview } from "@/components/gallery/CommandMenuPreview";
 import { DelegateBoardPreview } from "@/components/gallery/DelegateBoardPreview";
 import { IntegrationBeamPreview } from "@/components/gallery/IntegrationBeamPreview";
 import { ModelMenuPreview } from "@/components/gallery/ModelMenuPreview";
+import { FileLibraryPreview } from "@/components/gallery/FileLibraryPreview";
 import { PromptHistoryPreview } from "@/components/gallery/PromptHistoryPreview";
 import { RunningNowPreview } from "@/components/gallery/RunningNowPreview";
 import { ThinkingStatePreview } from "@/components/gallery/ThinkingStatePreview";
@@ -15,7 +18,7 @@ import ComposerPreview from "@/components/gallery/ComposerPreview";
 import ComposerLinePreview from "@/components/gallery/ComposerLinePreview";
 import ChatComposer from "@/components/ChatComposer";
 import { ActionsPreview, AgentMessagePreview, MarkdownPreview, PlanPreview, SearchPreview, ShadowExpandPreview, ShadowScrollPreview, ShimmerTextPreview, StreamingPreview, SwarmPreview, ThinkingBlockPreview, ToolOutputPreview, WorkLogPreview } from "@/components/gallery/MessagePreviews";
-import { BottomTrayPreview, ContextPreview, DirectoryPreview, EffortPreview, ModelPreview, PermissionPreview, PromptInputPreview, QueueSteerPreview, RepoPreview, StatesPreview, TopTrayPreview } from "@/components/gallery/ComposerPartPreviews";
+import { BottomTrayPreview, ContextPreview, DirectoryPreview, EffortPreview, ModelPreview, PermissionPreview, PromptInputPreview, QueueSteerPreview, RepoPreview, StatesPreview, TopTrayPreview, UpgradeGatePreview } from "@/components/gallery/ComposerPartPreviews";
 
 export type ExampleProp = {
   name: string;
@@ -527,6 +530,15 @@ export const queueSteer = {
   source: COMPOSER,
 } satisfies Example;
 
+export const fileLibrary = {
+  name: "File Library",
+  href: "/examples/file-library/",
+  category: "Agents · Workspace",
+  description: "A workspace for shared folders, private files and reusable document templates.",
+  preview: FileLibraryPreview,
+  interaction: "Filter folders and templates independently, switch to a list, or open a project. Use Command or Control + K to search the workspace.",
+} satisfies Example;
+
 export const promptHistory = {
   name: "Prompt History",
   href: "/examples/prompt-history/",
@@ -534,6 +546,27 @@ export const promptHistory = {
   category: "Agents · History",
   description: "A prompt timeline with editable branches, file tags and per-turn costs.",
   interaction: "Edit a prompt to start a new version. Open a faded prompt to switch back. Use the arrow keys to move, Enter to edit or send, and Escape to cancel.",
+} satisfies Example;
+
+export const upgradeGate = {
+  name: "Upgrade Gate",
+  href: "/examples/upgrade-gate/",
+  category: "Composer · States",
+  description: "A plan-gated composer: an upgrade notice tucks under the card and the input stays disabled until the plan allows it.",
+  preview: UpgradeGatePreview,
+  interaction:
+    "Free plan keeps the gate up and the composer disabled; the send button shows a not-allowed arrow. Pick Max plan or press Explore plans to fold the notice away and unlock typing, Enter sends.",
+  parts: [
+    { name: "UpgradeGate", file: "_upgrade-gate/upgrade-gate.tsx", description: "Info, title, detail and a raised action button in the strip band above the card. Folds to zero height with reduced-motion handling." },
+    { name: "PromptInput · SendButton", file: "composer/parts/", description: "The disabled card and the empty-state arrow." },
+  ],
+  props: [
+    { name: "gated", type: "boolean", description: "Shows the notice and keeps the composer disabled.", required: true },
+    { name: "title", type: "string", description: "Bold line, e.g. Upgrade to use X.", required: true },
+    { name: "detail", type: "string", description: "Secondary line naming the plans." },
+    { name: "action / onAction", type: "string / () => void", description: "The raised button, usually Explore plans." },
+  ],
+  source: COMPOSER,
 } satisfies Example;
 
 export const composerStates = {
@@ -594,6 +627,23 @@ export const documentMarkdown = {
     { name: "children", type: "string", description: "Markdown source.", required: true },
     { name: "eyebrow", type: "string", description: "Section label above the title." },
     { name: "id", type: "string", description: "Stable document ID for section links." },
+  ],
+} satisfies Example;
+
+export const articleList = {
+  name: "Article List",
+  href: "/examples/article-list/",
+  category: "Message · Rendering",
+  description: "Titled topic lists whose rows open Markdown articles.",
+  preview: ArticleListPreview,
+  parts: [
+    { name: "ArticleList", file: "article-list/article-list.tsx", description: "A heading over a bordered list of whole-row links." },
+    { name: "List styles", file: "article-list/article-list.css", description: "Row borders and hover states on the document tokens." },
+    { name: "Topic registry", file: "article-list/topics.ts", description: "Sections and Markdown bodies shared by the list and its article pages." },
+  ],
+  props: [
+    { name: "title", type: "string", description: "Heading above the list.", required: true },
+    { name: "items", type: "ArticleListItem[]", description: "Each row has an href and a title.", required: true },
   ],
 } satisfies Example;
 
@@ -891,6 +941,14 @@ export const memoryGraph = {
   interaction: "Follow the light as the assistant uses a tool or learns a fact. Open a card to change access or forget a memory. Select the assistant to add files or connect a tool.",
 } satisfies Example;
 
+export const fanOutGrid = {
+  name: "Fan-out Grid",
+  href: "/examples/fan-out-grid/",
+  category: "Agents · Workflows",
+  description: "Track 240 parallel lead enrichment tasks by status, cost and time remaining.",
+  interaction: "Hover a cell for details or click to pin it. Arrow keys move between tasks, Enter pins and Escape dismisses. Select a status to dim other cells, or retry failed tasks.",
+} satisfies Example;
+
 export const fallbackChain = {
   name: "Fallback Chain",
   href: "/examples/fallback-chain/",
@@ -913,6 +971,15 @@ export const flowBuilder = {
   category: "Agents · Workflows",
   description: "Build and test an onboarding workflow with two paths for new accounts.",
   interaction: "Use the + on a line to add a step or split a path. Drag the background to pan. Select a step to remove it, or use Option and the arrow keys to move it. Run test follows the active path.",
+} satisfies Example;
+
+export const handoffRelay = {
+  name: "Handoff Relay",
+  href: "/examples/handoff-relay/",
+  category: "Agents · Delegation",
+  description: "A task passes through four agents with a live activity log, elapsed time and running cost.",
+  preview: HandoffRelayPreview,
+  interaction: "Pause or replay the run. Open an agent to inspect its tools, handoffs and cost, or jump to its turn. Arrow keys move between agents.",
 } satisfies Example;
 
 export const agentHandoff = {
@@ -945,6 +1012,14 @@ export const agentFindings = {
   category: "Agents · Review",
   description: "Follow four reviewers through a verification run and see findings as they arrive.",
   interaction: "Select a reviewer to filter the feed. Select the reviewer again or clear its chip to see all findings. Replay restarts the checks.",
+} satisfies Example;
+
+export const dailyBriefing = {
+  name: "Daily Briefing",
+  href: "/examples/daily-briefing/",
+  category: "Agents · Workspace",
+  description: "Six scenes follow an assistant from its morning brief to a live business report.",
+  interaction: "Select a chapter to jump into the story. With reduced motion enabled, each chapter opens on a still frame.",
 } satisfies Example;
 
 export const agentWorkbench = {
@@ -1290,13 +1365,37 @@ export const integrationBeam = {
   source: "Recreated from the behavior of a reference integration scene. Colors and spacing are the reference values.",
 } satisfies Example;
 
+export const sessionDesk = {
+  name: "Session Desk",
+  href: "/examples/session-desk/",
+  category: "Agent · Workspace",
+  description: "A desktop workspace with session history, file edits and test results.",
+  interaction: "Select a session or expand its tool records. Use New to try the local composer, and the session menu to pin, rename or archive a conversation.",
+} satisfies Example;
+
+export const pixelJournal = {
+  name: "Pixel Journal",
+  href: "/examples/pixel-journal/",
+  category: "Agent · Resources",
+  description: "A keyboard-driven article index with animated pixel illustrations.",
+  interaction: "Hover a row to animate its icon. Select a topic, press S to search or R to show five more articles. Open the featured guide to read, follow its section tree or copy a code example. Press H to return home.",
+} satisfies Example;
+
+export const resourceAtlas = {
+  name: "Resource Atlas",
+  href: "/examples/resource-atlas/",
+  category: "Agent · Resources",
+  description: "A searchable canvas of illustrated resource cards.",
+  interaction: "Expand the canvas and drag to explore. Press Command or Control + K to search, use the arrow keys to select a result, and Escape to return.",
+} satisfies Example;
+
 export const examples: Example[] = [
-  promptComposer, promptComposerLine, promptHistory, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, composerStates,
+  promptComposer, promptComposerLine, promptHistory, chatComposer, promptInput, permissionPicker, modelPicker, modelMenu, effortPicker, contextUsage, topTray, bottomTray, directoryPicker, repoBranchPicker, queueSteer, upgradeGate, composerStates,
   chatMessage, reasoning, toolSteps, approvals, askQuestion, activityCards, workLog, thinkingIndicator, suggestions, thinkingState,
-  agentMessage, markdownRenderer, documentMarkdown, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
-  subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, liveSession, agentWorkbench, agentMonitor, fallbackChain, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter,
+  agentMessage, markdownRenderer, documentMarkdown, articleList, smoothStreaming, shimmerText, shadowScroll, shadowExpand, messageActions, thinkingBlock, toolOutput, plan, webSearch,
+  subagentSwarm, agentTree, agentCrew, delegateBoard, agentHandoff, handoffRelay, liveSession, dailyBriefing, agentWorkbench, agentMonitor, fallbackChain, fanOutGrid, runningNow, agentTrail, agentCheckpoints, memoryGraph, flowBuilder, commandMenu, agentFindings, reviewCenter, resourceAtlas, pixelJournal, sessionDesk,
   runTimeline, traceWaterfall, langfuseTrace, langfuseSession, contextWindow,
-  integrationBeam,
+  integrationBeam, fileLibrary,
 ];
 
 export const exampleFamily = (item: Example) => item.category.split(" · ")[0];
@@ -1306,4 +1405,4 @@ export const exampleGroups = Array.from(new Set(examples.map(exampleFamily)), (l
   items: examples.filter((item) => exampleFamily(item) === label),
 }));
 
-export const activeExample = (path: string) => examples.find((item) => item.href === `${path.replace(/\/$/, "")}/`);
+export const activeExample = (path: string) => examples.find((item) => `${path.replace(/\/$/, "")}/`.startsWith(item.href));

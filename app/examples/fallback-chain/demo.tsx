@@ -52,14 +52,17 @@ function Endpoint({ run, response = false }: { run: Run; response?: boolean }) {
   const delivered = response && run.answered;
   const attempts = `${run.attempts} of 4`, subtitle = response ? delivered ? "412 tokens" : "Waiting…" : "openrouter/auto";
   const rows: [string,string][] = response ? [["Total time",run.duration],["Total cost",run.cost],["Attempts",attempts]] : [["Input","1,284 tokens"],["Order","Cheapest first, 5s each"],["Tried so far",attempts]];
+  const quote = !response ? "Summarize this ticket for the on-call engineer: what broke, who’s affected and what the customer already tried." : delivered ? "Checkout fails for EU cards since 14:02 – about 40 merchants affected. The customer cleared caches and retried; the logs point to the new 3-D Secure step." : undefined;
   if (delivered) rows.push(["Output","412 tokens"]);
   return <div className="fc-endpoint fc-inspect" data-side={response ? "right" : "left"} data-delivered={delivered || undefined} tabIndex={0} aria-describedby={id}>
     <span className="fc-end-icon">{response ? <ReplyIcon delivered={delivered}/> : <RoutingIcon/>}</span>
-    <div className="fc-caption"><strong>{response ? "Response" : "Request"}</strong><small key={response ? run.answered ? "done" : run.active < 0 ? "wait" : "trying" : "req"} title={subtitle}>{subtitle}</small></div>
+    <div className="fc-caption"><strong>{response ? "Response" : "Request"}</strong><small key={response ? run.answered ? "done" : run.active < 0 ? "wait" : "trying" : "req"} title={subtitle}>{subtitle}</small>
+      {delivered && <p className="fc-answer">{quote}</p>}
+    </div>
     <Details id={id} place={response ? "end" : "start"} icon={response ? <SlackMark/> : <HubSpot/>}
       title={response ? "Slack · #support-escalations" : "HubSpot · Ticket #4821"} subtitle={response ? delivered ? "from Gemini 3.8 Pro" : "Waiting for an answer" : subtitle}
       badge={response ? delivered ? "Delivered" : "Pending" : undefined} tone={delivered ? "answered" : "waiting"} rows={rows}
-      quote={!response ? "Summarize this ticket for the on-call engineer: what broke, who’s affected and what the customer already tried." : delivered ? "Checkout fails for EU cards since 14:02 – about 40 merchants affected. The customer cleared caches and retried; the logs point to the new 3-D Secure step." : undefined}/>
+      quote={quote}/>
   </div>;
 }
 

@@ -1,4 +1,4 @@
-import { AtSign, CornerDownRight, Pencil, X, Folder, GitBranch, Laptop, Lock, Paperclip, Shield } from "lucide-react";
+import { AtSign, CornerDownRight, Info, Pencil, X, Folder, GitBranch, Laptop, Lock, Paperclip, Shield } from "lucide-react";
 
 const CARD = "w-[min(80%,22rem)] translate-y-2 rounded-[20px] border border-foreground/10 bg-card p-3 shadow-[0_20px_65px_-18px_#0000002e] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 sm:p-4";
 const CHIP = "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground";
@@ -96,6 +96,22 @@ export function StatesPreview() {
       {["Idle", "Busy · queue", "Steer", "Error", "Disabled", "Compact"].map((s, i) => (
         <span key={s} className={`flex items-center gap-1.5 rounded-lg border border-foreground/10 px-2 py-1.5 ${i === 3 ? "border-foreground/30 text-foreground" : ""}`}><Shield size={11} />{s}</span>
       ))}
+    </div>
+  );
+}
+
+export function UpgradeGatePreview() {
+  return (
+    <div className={`${CARD} flex flex-col p-0!`}>
+      <div className="flex items-start gap-2 rounded-t-[20px] bg-foreground/[0.04] px-3 pt-2.5 pb-5">
+        <Info size={12} className="mt-0.5 shrink-0 text-muted-foreground" />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium text-foreground">Upgrade to use Workflow Importer</p>
+          <p className="text-[11px] text-muted-foreground">Switch to Max, Teams or Enterprise</p>
+        </div>
+        <span className="shrink-0 rounded-md border border-foreground/10 bg-card px-1.5 py-0.5 text-[11px] text-foreground">Explore plans</span>
+      </div>
+      <p className="-mt-3 rounded-[16px] border border-foreground/10 bg-card px-3 py-3 text-sm text-muted-foreground/60">Message Workflow Importer…</p>
     </div>
   );
 }

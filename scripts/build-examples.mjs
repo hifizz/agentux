@@ -75,6 +75,7 @@ function collect(slug) {
   visit(tokens);
   const shown = (displayFiles[slug] ?? [`${slug}/demo.tsx`]).map((path) => `${examples}/${path}`);
   for (const path of shown) {
+    if (path.startsWith(`${examples}/${slug}/`) && path.endsWith("/page.tsx")) visit(path);
     if (!files.has(path)) throw new Error(`Missing display source for ${slug}: ${path}`);
   }
   return {
