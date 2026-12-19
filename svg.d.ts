@@ -1,4 +1,1 @@
-declare module "*.svg" {
-  const content: { src: string; default: string };
-  export default content;
-}
+/// <reference types="next/image-types/global" />
